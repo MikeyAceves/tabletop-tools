@@ -5,10 +5,16 @@
  * @param {boolean} hasScroll - whether the wizard has a scroll of the spell
  * @returns {boolean} whether the wizard can cast the spell
  */
+
 function canCastSpell(isSpellPrepared, hasScroll) {
-  // TODO
+  return isSpellPrepared || hasScroll;
 }
 
+if (canCastSpell(true, false)) {
+  alert(`You unleash a monstrous spell.`);
+} else {
+  alert(`You do not have the necessary requirements.`);
+}
 /**
  * A creature is hidden from an observer if it is actively hiding
  * or if the observer is not aware of it.
@@ -17,7 +23,12 @@ function canCastSpell(isSpellPrepared, hasScroll) {
  * @returns {boolean} whether the creature is hidden from the observer
  */
 function isHidden(hiding, aware) {
-  // TODO
+  return hiding || !aware;
+}
+if (isHidden(false, true)) {
+  alert(`An ominous creature lurks out of sight.`);
+} else {
+  alert(`The creature has been spotted.`);
 }
 
 /**
@@ -28,9 +39,16 @@ function isHidden(hiding, aware) {
  * @returns {boolean} whether the strike hits
  */
 function doesStrikeHit(attack, ac) {
-  // TODO
+  if (attack >= ac) {
+    return true;
+  }
 }
-
+if (doesStrikeHit(100, 90)) {
+  alert(`Strike Landed`);
+  doesStrikeCrit();
+} else {
+  alert(`Strike Missed`);
+}
 /**
  * A strike is a critical hit if the attack value is at least
  * 10 greater than the target's armor class (AC).
@@ -39,7 +57,12 @@ function doesStrikeHit(attack, ac) {
  * @returns {boolean} whether the strike is a critical hit
  */
 function doesStrikeCrit(attack, ac) {
-  // TODO
+  if (attack >= ac + 10) {
+    return true;
+  }
+}
+if (doesStrikeCrit(100, 90)) {
+  alert(`CRITICAL`);
 }
 
 /**
@@ -51,9 +74,14 @@ function doesStrikeCrit(attack, ac) {
  * @returns {number} total hit points after healing
  */
 function heal(maxHp, currentHp, healAmount) {
-  // TODO
+  if (maxHp <= currentHp + healAmount) {
+    return alert(`You have ${maxHp} health`);
+  } else {
+    let newHp = currentHp + healAmount;
+    return alert(`You have ${newHp} health`);
+  }
 }
-
+heal(100, 80, 10);
 /**
  * When a character uses a skill they have proficiency in,
  * they get to add a bonus to their attempt.
@@ -71,8 +99,23 @@ function heal(maxHp, currentHp, healAmount) {
  * @returns {number} the character's proficiency bonus
  */
 function getProficiencyBonus(level, rank) {
-  // TODO
+  if (rank === "untrained") {
+    let bonus = 0;
+  } else if (rank === "trained") {
+    bonus = level + 2;
+    return alert(`Your proficiency gives you a bonus of ${bonus}`);
+  } else if (rank === "expert") {
+    bonus = level + 4;
+    return alert(`Your proficiency gives you a bonus of ${bonus}`);
+  } else if (rank === "master") {
+    bonus = level + 6;
+    return alert(`Your proficiency gives you a bonus of ${bonus}`);
+  } else if (rank === "legendary") {
+    bonus = level + 8;
+    return alert(`Your legendary skill gives you a bonus of ${bonus}`);
+  }
 }
+getProficiencyBonus(98, "legendary");
 
 /**
  * A creature can get a bonus to its armor class (AC) by taking cover.
@@ -85,8 +128,17 @@ function getProficiencyBonus(level, rank) {
  * @returns {number} the cover bonus to AC
  */
 function getCoverBonus(behindObstacle, takingCover) {
-  // TODO
+  let AC = 0;
+  let newAC;
+  if (behindObstacle === false && takingCover === false) {
+    newAC = 0;
+  } else if (behindObstacle === true && takingCover === false) {
+    newAC = AC + 2;
+    return alert(`This creature has ${newAC} bonus AC`);
+  } else if (takingCover === true) newAC = AC + 4;
+  return alert(`This creature has ${newAC} bonus AC`);
 }
+getCoverBonus(false, true);
 
 /**
  * A creature's current hit points (HP) is reduced by taking damage.
@@ -101,8 +153,19 @@ function getCoverBonus(behindObstacle, takingCover) {
  * @returns {number} the creature's remaining HP after taking damage
  */
 function getRemainingHp(maxHp, currentHp, damage) {
-  // TODO
+  let newHP = currentHp - damage;
+  if (damage >= maxHp * 2) {
+    return (-1, alert(`Instakill`));
+  } else if (newHP <= 0) {
+    return (
+      0,
+      alert(`Creature has taken severe damage, it has ${newHP} HP remaining.`)
+    );
+  } else {
+    return alert(`The creature has ${newHP} HP remaining.`);
+  }
 }
+getRemainingHp(200, 150, 50);
 
 /**
  * All creatures can see in bright light.
@@ -113,7 +176,13 @@ function getRemainingHp(maxHp, currentHp, damage) {
  * @returns {boolean} whether the creature can see
  */
 function canSee(light, vision) {
-  // TODO
+  if (vision === `dark` || light === `bright`) {
+    return true;
+  }
+  if (light === `dim` && vision === `low-light`) {
+    return true;
+  }
+  return false;
 }
 
 /**
@@ -127,5 +196,15 @@ function canSee(light, vision) {
  * @returns {number} damage dealt by the strike
  */
 function getStrikeDamage(attack, ac, damage) {
-  // TODO
+  let hit = doesStrikeHit(attack, ac);
+  if (hit === false) {
+    return 0;
+  } else {
+    let crit = doesStrikeCrit(attack, ac);
+    if (crit === true) {
+      return damage * 2;
+    } else {
+      return damage;
+    }
+  }
 }
